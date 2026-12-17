@@ -230,12 +230,13 @@ h2{margin:0;font-size:clamp(34px,5vw,64px);line-height:1}
 
 .more{display:none;width:100%;min-height:68px;margin-top:20px;border:0;cursor:pointer;font-family:inherit;font-size:16px;font-weight:600;gap:12px;padding:0 18px 0 12px;box-shadow:0 18px 40px -14px rgba(0,0,0,.55),0 0 0 4px rgba(11,11,11,.08);animation:moreGlow 2.8s ease-in-out infinite}
 .more:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite;pointer-events:none}
-.more .mv{display:flex}
+.more .mv{display:flex;flex-shrink:0}
+@media (max-width:380px){.more svg{display:none}.more{gap:10px}}
 .more .mv img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #0B0B0B;margin-left:-10px}
 .more .mv img:first-child{margin-left:0}
 .more .mt{flex:1;text-align:left;white-space:nowrap;font-size:15px}
 .more .mc{font-size:13px;font-weight:700;color:var(--ink);background:#F2F2F0;border-radius:999px;padding:5px 10px}
-.more svg{animation:nudge 1.6s ease-in-out infinite}
+.more svg{flex-shrink:0;animation:nudge 1.6s ease-in-out infinite}
 @keyframes shine{0%,55%{left:-60%}100%{left:130%}}
 @keyframes nudge{50%{transform:translateY(3px)}}
 @keyframes moreGlow{50%{box-shadow:0 18px 40px -14px rgba(0,0,0,.55),0 0 0 8px rgba(11,11,11,.05)}}
