@@ -256,6 +256,20 @@ h2{margin:0;font-size:clamp(34px,5vw,64px);line-height:1}
 .lead .note{margin:2px 0 0;font-size:12px;color:#8C8C92}
 .lead .ok{margin:0;padding:16px;border-radius:16px;background:rgba(43,182,115,.15);color:#7FE0AE;font-size:15px}
 @media (max-width:560px){.lead{grid-template-columns:1fr}}
+.frame{cursor:zoom-in}
+.fx{justify-self:end;width:28px;height:28px;border-radius:8px;border:1px solid #E2E2DE;background:#fff;color:#4A4A48;display:grid;place-items:center;cursor:pointer;transition:background .3s,color .3s}
+.cs:hover .fx{background:var(--ink);color:#fff;border-color:var(--ink)}
+.vw{position:fixed;inset:0;z-index:90;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;animation:vwIn .35s var(--e)}
+.vw[hidden]{display:none}
+@keyframes vwIn{from{opacity:0}}
+.vw-top{display:flex;align-items:center;gap:16px;padding:14px 20px;color:#F2F2F0;flex-shrink:0}
+.vw-t{font:600 18px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw-h{font-size:13px;color:#A3A3A7}
+.vw-x{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#F2F2F0;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.vw-sc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 20px 40px}
+.vw-sc img{width:100%;max-width:900px;height:auto;margin:0 auto;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:vwImg .5s var(--e)}
+@keyframes vwImg{from{opacity:0;transform:translateY(30px)}}
+@media (max-width:600px){.vw-h{display:none}.vw-top{padding:10px 12px}.vw-sc{padding:0 0 24px}.vw-sc img{border-radius:0}}
 /* services & steps */
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media (max-width:820px){.svc{grid-template-columns:1fr}}
@@ -373,10 +387,10 @@ footer{border-top:1px solid #E0E0DC;padding:26px 0;display:flex;flex-wrap:wrap;g
     <article class="cs" id="case-1" style="--ac:#E0394B">
       <div class="stage">
         <div class="frame">
-          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ОРТОС · протезирование</span><span></span></div>
+          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ОРТОС · протезирование</span><button class="fx" type="button" aria-label="Открыть сайт на весь экран"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
           <div class="pan"><img data-src="m/ortos-full.webp" alt="Главная страница сайта ОРТОС · протезирование" width="900"><span class="sb"><i></i></span></div>
         </div>
-        <p class="cap"><span class="live"></span>Главная страница листается сама · наведите для паузы</p>
+        <p class="cap"><span class="live"></span>Нажмите на сайт, чтобы открыть его на весь экран и пролистать</p>
       </div>
       <div class="info">
         <div class="num t"><span>01</span><small>/ 10</small></div>
@@ -390,10 +404,10 @@ footer{border-top:1px solid #E0E0DC;padding:26px 0;display:flex;flex-wrap:wrap;g
     <article class="cs" id="case-2" style="--ac:#2F7DE1">
       <div class="stage">
         <div class="frame">
-          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Центр современной медицины</span><span></span></div>
+          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Центр современной медицины</span><button class="fx" type="button" aria-label="Открыть сайт на весь экран"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
           <div class="pan"><img data-src="m/csm-full.webp" alt="Главная страница сайта Центр современной медицины" width="900"><span class="sb"><i></i></span></div>
         </div>
-        <p class="cap"><span class="live"></span>Главная страница листается сама · наведите для паузы</p>
+        <p class="cap"><span class="live"></span>Нажмите на сайт, чтобы открыть его на весь экран и пролистать</p>
       </div>
       <div class="info">
         <div class="num t"><span>02</span><small>/ 10</small></div>
@@ -407,10 +421,10 @@ footer{border-top:1px solid #E0E0DC;padding:26px 0;display:flex;flex-wrap:wrap;g
     <article class="cs" id="case-3" style="--ac:#E8541E">
       <div class="stage">
         <div class="frame">
-          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Fire Horse</span><span></span></div>
+          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Fire Horse</span><button class="fx" type="button" aria-label="Открыть сайт на весь экран"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
           <div class="pan"><img data-src="m/motofire-v2.webp" alt="Главная страница сайта Fire Horse" width="900"><span class="sb"><i></i></span></div>
         </div>
-        <p class="cap"><span class="live"></span>Главная страница листается сама · наведите для паузы</p>
+        <p class="cap"><span class="live"></span>Нажмите на сайт, чтобы открыть его на весь экран и пролистать</p>
       </div>
       <div class="info">
         <div class="num t"><span>03</span><small>/ 10</small></div>
@@ -424,10 +438,10 @@ footer{border-top:1px solid #E0E0DC;padding:26px 0;display:flex;flex-wrap:wrap;g
     <article class="cs" id="case-4" style="--ac:#F2C12E">
       <div class="stage">
         <div class="frame">
-          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>FIXIT</span><span></span></div>
+          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>FIXIT</span><button class="fx" type="button" aria-label="Открыть сайт на весь экран"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
           <div class="pan"><img data-src="m/fixit-full.webp" alt="Главная страница сайта FIXIT" width="900"><span class="sb"><i></i></span></div>
         </div>
-        <p class="cap"><span class="live"></span>Главная страница листается сама · наведите для паузы</p>
+        <p class="cap"><span class="live"></span>Нажмите на сайт, чтобы открыть его на весь экран и пролистать</p>
       </div>
       <div class="info">
         <div class="num t"><span>04</span><small>/ 10</small></div>
@@ -441,10 +455,10 @@ footer{border-top:1px solid #E0E0DC;padding:26px 0;display:flex;flex-wrap:wrap;g
     <article class="cs" id="case-5" style="--ac:#1FA7A0">
       <div class="stage">
         <div class="frame">
-          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Центр ЛОР Ирины Сеновой</span><span></span></div>
+          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Центр ЛОР Ирины Сеновой</span><button class="fx" type="button" aria-label="Открыть сайт на весь экран"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
           <div class="pan"><img data-src="m/lor-full.webp" alt="Главная страница сайта Центр ЛОР Ирины Сеновой" width="900"><span class="sb"><i></i></span></div>
         </div>
-        <p class="cap"><span class="live"></span>Главная страница листается сама · наведите для паузы</p>
+        <p class="cap"><span class="live"></span>Нажмите на сайт, чтобы открыть его на весь экран и пролистать</p>
       </div>
       <div class="info">
         <div class="num t"><span>05</span><small>/ 10</small></div>
@@ -458,10 +472,10 @@ footer{border-top:1px solid #E0E0DC;padding:26px 0;display:flex;flex-wrap:wrap;g
     <article class="cs" id="case-6" style="--ac:#2A6FD6">
       <div class="stage">
         <div class="frame">
-          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>КИБ-ОРТО</span><span></span></div>
+          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>КИБ-ОРТО</span><button class="fx" type="button" aria-label="Открыть сайт на весь экран"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
           <div class="pan"><img data-src="m/kiborto-v2.webp" alt="Главная страница сайта КИБ-ОРТО" width="900"><span class="sb"><i></i></span></div>
         </div>
-        <p class="cap"><span class="live"></span>Главная страница листается сама · наведите для паузы</p>
+        <p class="cap"><span class="live"></span>Нажмите на сайт, чтобы открыть его на весь экран и пролистать</p>
       </div>
       <div class="info">
         <div class="num t"><span>06</span><small>/ 10</small></div>
@@ -475,10 +489,10 @@ footer{border-top:1px solid #E0E0DC;padding:26px 0;display:flex;flex-wrap:wrap;g
     <article class="cs" id="case-7" style="--ac:#D9364A">
       <div class="stage">
         <div class="frame">
-          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ОРТОС</span><span></span></div>
+          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ОРТОС</span><button class="fx" type="button" aria-label="Открыть сайт на весь экран"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
           <div class="pan"><img data-src="m/ortos-home.webp" alt="Главная страница сайта ОРТОС" width="900"><span class="sb"><i></i></span></div>
         </div>
-        <p class="cap"><span class="live"></span>Главная страница листается сама · наведите для паузы</p>
+        <p class="cap"><span class="live"></span>Нажмите на сайт, чтобы открыть его на весь экран и пролистать</p>
       </div>
       <div class="info">
         <div class="num t"><span>07</span><small>/ 10</small></div>
@@ -492,10 +506,10 @@ footer{border-top:1px solid #E0E0DC;padding:26px 0;display:flex;flex-wrap:wrap;g
     <article class="cs" id="case-8" style="--ac:#C9A24A">
       <div class="stage">
         <div class="frame">
-          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>СибГеоСтандарт</span><span></span></div>
+          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>СибГеоСтандарт</span><button class="fx" type="button" aria-label="Открыть сайт на весь экран"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
           <div class="pan"><img data-src="m/sibgeo-v2.webp" alt="Главная страница сайта СибГеоСтандарт" width="900"><span class="sb"><i></i></span></div>
         </div>
-        <p class="cap"><span class="live"></span>Главная страница листается сама · наведите для паузы</p>
+        <p class="cap"><span class="live"></span>Нажмите на сайт, чтобы открыть его на весь экран и пролистать</p>
       </div>
       <div class="info">
         <div class="num t"><span>08</span><small>/ 10</small></div>
@@ -509,10 +523,10 @@ footer{border-top:1px solid #E0E0DC;padding:26px 0;display:flex;flex-wrap:wrap;g
     <article class="cs" id="case-9" style="--ac:#3E8E5A">
       <div class="stage">
         <div class="frame">
-          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ГЕОПРОМТЕХНО</span><span></span></div>
+          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ГЕОПРОМТЕХНО</span><button class="fx" type="button" aria-label="Открыть сайт на весь экран"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
           <div class="pan"><img data-src="m/geoprom-v2.webp" alt="Главная страница сайта ГЕОПРОМТЕХНО" width="900"><span class="sb"><i></i></span></div>
         </div>
-        <p class="cap"><span class="live"></span>Главная страница листается сама · наведите для паузы</p>
+        <p class="cap"><span class="live"></span>Нажмите на сайт, чтобы открыть его на весь экран и пролистать</p>
       </div>
       <div class="info">
         <div class="num t"><span>09</span><small>/ 10</small></div>
@@ -526,10 +540,10 @@ footer{border-top:1px solid #E0E0DC;padding:26px 0;display:flex;flex-wrap:wrap;g
     <article class="cs" id="case-10" style="--ac:#3B82C4">
       <div class="stage">
         <div class="frame">
-          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ОСНОВА</span><span></span></div>
+          <div class="fbar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ОСНОВА</span><button class="fx" type="button" aria-label="Открыть сайт на весь экран"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
           <div class="pan"><img data-src="m/osnova-v2.webp" alt="Главная страница сайта ОСНОВА" width="900"><span class="sb"><i></i></span></div>
         </div>
-        <p class="cap"><span class="live"></span>Главная страница листается сама · наведите для паузы</p>
+        <p class="cap"><span class="live"></span>Нажмите на сайт, чтобы открыть его на весь экран и пролистать</p>
       </div>
       <div class="info">
         <div class="num t"><span>10</span><small>/ 10</small></div>
@@ -608,6 +622,10 @@ footer{border-top:1px solid #E0E0DC;padding:26px 0;display:flex;flex-wrap:wrap;g
 <footer><span>© 2026 · Сайты под ключ</span><span>Красноярск · работаю по всей России</span></footer>
 </div>
 
+<div class="vw" id="vw" hidden role="dialog" aria-modal="true" aria-label="Просмотр сайта">
+  <div class="vw-top"><span class="vw-t"></span><span class="vw-h">Листайте вниз ↓</span><button class="vw-x" type="button" aria-label="Закрыть">Закрыть <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="vw-sc"><img alt=""></div>
+</div>
 <script>
 (function(){
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -672,6 +690,14 @@ footer{border-top:1px solid #E0E0DC;padding:26px 0;display:flex;flex-wrap:wrap;g
     fetch('https://formsubmit.co/ajax/Vitalya.suturihin@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
       .then(function(r){return r.json()}).then(function(j){if(j&&(j.success===true||j.success==='true'))done();else fallback();}).catch(fallback);
   });}
+
+  var lbx=D.getElementById('vw'),vwImg=lbx.querySelector('img'),lbSc=lbx.querySelector('.vw-sc'),lastF=null;
+  function openLb(cs){var im=cs.querySelector('.pan img');vwImg.src=im.getAttribute('src')||im.dataset.src;vwImg.alt=im.alt;lbx.querySelector('.vw-t').textContent=cs.querySelector('h3').textContent;lbx.hidden=false;lbSc.scrollTop=0;D.documentElement.style.overflow='hidden';lastF=D.activeElement;lbx.querySelector('.vw-x').focus();}
+  function closeLb(){lbx.hidden=true;D.documentElement.style.overflow='';lastF&&lastF.focus&&lastF.focus();}
+  D.querySelectorAll('.cs .frame').forEach(function(fr){fr.addEventListener('click',function(){openLb(fr.closest('.cs'));});});
+  lbx.querySelector('.vw-x').addEventListener('click',closeLb);
+  lbSc.addEventListener('click',function(e){if(e.target===lbSc)closeLb();});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&!lbx.hidden)closeLb();});
   if(reduce) return;
   var fan=D.querySelector('.fan'),tx=0,ty=0,cx=0,cy=0,raf=0;
   function loop(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;fan.style.setProperty('--mx',cx.toFixed(2));fan.style.setProperty('--my',cy.toFixed(2));if(Math.abs(tx-cx)>.01||Math.abs(ty-cy)>.01)raf=requestAnimationFrame(loop);else raf=0;}
