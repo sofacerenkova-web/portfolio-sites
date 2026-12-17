@@ -83,6 +83,7 @@ h1{margin:0;font-size:clamp(42px,6.6vw,86px);line-height:.98;max-width:1000px}
 /* fan */
 .fan{display:flex;justify-content:center;align-items:flex-end;gap:14px;perspective:1600px;padding:40px 24px 100px;max-width:1440px;margin:0 auto;--mx:0;--my:0}
 .fan figure{margin:0;flex:1 1 0;min-width:0;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);transform:translate3d(calc(var(--mx)*var(--k)*1px),calc(var(--ty) + var(--my)*var(--k)*.6px),0) rotateY(calc(var(--ry) + var(--mx)*.4deg)) scale(var(--s,1));transition:transform .9s var(--e),filter .5s;transform-origin:center bottom;background:#222;will-change:transform}
+.fan figure a{display:block;cursor:pointer}
 .fan figure img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .fan figure:nth-child(1){--ry:28deg;--ty:-10px;--k:-14}
 .fan figure:nth-child(2){--ry:14deg;--ty:0px;--k:-8;flex-grow:1.2}
@@ -317,12 +318,12 @@ footer{border-top:1px solid #E0E0DC;padding:26px 0;display:flex;flex-wrap:wrap;g
 </div>
 </div>
 
-<div class="fan" aria-hidden="true">
-  <figure><img src="m/sibgeo-thumb.webp" alt="" width="820" height="513"></figure>
-  <figure><img src="m/fixit-thumb.webp" alt="" width="820" height="513"></figure>
-  <figure><img src="m/csm-thumb.webp" alt="" width="820" height="513"></figure>
-  <figure><img src="m/motofire-thumb.webp" alt="" width="820" height="513"></figure>
-  <figure><img src="m/kiborto-thumb.webp" alt="" width="820" height="513"></figure>
+<div class="fan">
+  <figure><a href="#case-8" aria-label="Кейс: СибГеоСтандарт"><img src="m/sibgeo-thumb.webp" alt="" width="820" height="513"></a></figure>
+  <figure><a href="#case-4" aria-label="Кейс: FIXIT"><img src="m/fixit-thumb.webp" alt="" width="820" height="513"></a></figure>
+  <figure><a href="#case-2" aria-label="Кейс: Центр современной медицины"><img src="m/csm-thumb.webp" alt="" width="820" height="513"></a></figure>
+  <figure><a href="#case-3" aria-label="Кейс: Fire Horse"><img src="m/motofire-thumb.webp" alt="" width="820" height="513"></a></figure>
+  <figure><a href="#case-6" aria-label="Кейс: КИБ-ОРТО"><img src="m/kiborto-thumb.webp" alt="" width="820" height="513"></a></figure>
 </div>
 
 <div class="dark">
@@ -647,7 +648,7 @@ footer{border-top:1px solid #E0E0DC;padding:26px 0;display:flex;flex-wrap:wrap;g
   var list=D.querySelector('.cslist'),more=D.querySelector('.more');
   function openAll(){list.classList.add('open');more.setAttribute('aria-expanded','true');}
   more&&more.addEventListener('click',function(){openAll();var c=D.getElementById('case-4');c&&c.scrollIntoView({behavior:'smooth',block:'start'});});
-  D.querySelectorAll('.idx a').forEach(function(a){a.addEventListener('click',function(){openAll();});});
+  D.querySelectorAll('.idx a,.fan a').forEach(function(a){a.addEventListener('click',function(){openAll();});});
 
   var form=D.getElementById('lead');
   if(form){form.addEventListener('submit',function(e){
